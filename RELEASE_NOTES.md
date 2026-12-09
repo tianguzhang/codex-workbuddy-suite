@@ -1,31 +1,33 @@
-# v0.2.0 预发布
+# v0.4.0
 
-把国内版、国际版 WorkBuddy 模型接入 Codex 的本地套件首个可分享版本。
+把国内版、国际版 WorkBuddy 与 ZCode 的模型接入 Codex 的本地套件。
 
-## 本次修复
+## 本次发布
 
-- **WorkBuddy 独占启动**：不登录 ChatGPT 也能从套件入口启动；启动环境清除官方与第三方中转变量，避免弹出登录或回退到中转站。
-- **第三方中转冲突**：cockpit 类工具改写 `model_provider` 时会被检测，启动前自动恢复本地网关接线，并保留你的其他配置；误把 WorkBuddy 模型发往中转站时返回可操作的错误说明，而不是裸 404/403。
-- **运行时补丁固化**：请求体上限 16MB → 128MB；网关锁移出 WorkBuddy 守护进程写回的目录；新增 `compaction`、`agent_message` 输入支持；上游 `exec` 工具映射为 Codex 的 `shell`。
+- **移除预发布标记**：核心网关、模型路由、工具调用、ZCode 目录与并发队列均有自动测试覆盖。
+- 版本号统一为 v0.4.0；安装器、插件包与归档保持一致。
 
-## 使用
+## 功能
 
-Windows：
+- 国内版、国际版 WorkBuddy 模型接入，模型名标注所属区域。
+- ZCode（GLM 系列）作为第三条上游，复用本机已登录的 ZCode 客户端。
+- 已登录 ChatGPT 时保留官方模型，三者在同一模型菜单切换。
+- 不登录 ChatGPT 也能使用；只登 WorkBuddy 或 ZCode 即可。
+- 国内版每日签到；统一额度面板查看各账号余额。
 
-```powershell
-irm https://raw.githubusercontent.com/ztg-pty/codex-workbuddy-suite/main/install.ps1 | iex
-```
+## 并发与稳定性
 
-macOS：
+- 每个上游独立排队：官方不限流，WorkBuddy 不设并发上限，ZCode 默认 4 并发。
+- 上游 429 按指数退避重试，客户端不会收到 429；额度耗尽立即返回且不重试；已输出的流不重放。
+- 模型目录按 TTL 缓存，内容未变不重写文件。
 
-```bash
-bash -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/ztg-pty/codex-workbuddy-suite/main/install.sh)"
-```
+## 支持范围
 
-## 已知限制
+- Windows 10/11、macOS；Linux 暂不支持。
+- 需要 Node 24+ 与 Codex 0.162+，安装器会自动准备运行环境。
 
-- 支持 Windows 与 macOS；Linux 明确不支持。
-- macOS 真实账号登录与加密客户端兼容性尚待验收。
-- 远端 `/responses/compact`、`previous_response_id`、音频／文件输入与背景持久响应尚未实现。
+## 验证
 
-本版本共 113 项自动测试通过。
+159 项自动测试通过，覆盖目录合并、推理档位映射、ZCode 签名与握手、Anthropic 双向转换、并发队列与限流重试、安装与恢复。
+
+真实账号推理需要本机已登录对应客户端，请在实跑中确认。

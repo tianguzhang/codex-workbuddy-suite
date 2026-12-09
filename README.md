@@ -4,7 +4,7 @@
 
 每个人在自己的电脑上运行服务，登录自己的 WorkBuddy 账号。可以只用 WorkBuddy；已有 ChatGPT 登录时，可在同一模型菜单中继续选择官方模型。模型名称标注国内／国际供应商，推理档位与上下文容量来自账号实际模型目录。
 
-> **v0.2.0 预发布**：按使用需求提前提供。Windows 核心网关和 WorkBuddy 工具调用已有验证；macOS 平台逻辑有自动测试，真实账号登录与整套安装验收仍待补充。Linux 暂不支持。请在独立环境先使用，发现问题请提供错误信息，不要发送令牌或账号文件。
+> **v0.4.0**：Windows 与 macOS 可用，Linux 暂不支持。核心网关、模型路由、工具调用、ZCode 目录与并发队列均有自动测试覆盖；真实账号推理需要本机已登录对应客户端。发现问题请提供错误信息，不要发送令牌或账号文件。
 
 ## 一键安装
 
@@ -24,6 +24,8 @@ bash -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.c
 
 安装脚本使用固定版本安装包，并检查 SHA-256。第一次启用或更新模型目录后，保存工作、完整退出 Codex，再从套件提供的启动入口打开。日常切换模型与推理强度无需重启。
 
+完整安装、启动、模型选择、签到、额度面板与故障排查步骤见 **[使用指南](docs/USAGE.md)**。
+
 下载与版本说明：[Releases](https://github.com/ztg-pty/codex-workbuddy-suite/releases)。仓库首次上传期间，安装脚本／Release 资源可能仍在同步；正式安装请确认对应 Release 已出现。
 
 ## 包含什么
@@ -33,6 +35,7 @@ bash -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.c
 | `codex-workbuddy-connect` | 查询两区连接、当前账号余额和模型目录 |
 | `codex-workbuddy-checkin` | 国内当前账号每日签到，成功后按账号和服务端日期去重 |
 | 本地模型网关 | Responses/SSE 转换、模型路由、函数和 custom 工具调用 |
+| ZCode 提供方 | 复用本机已登录的 ZCode 客户端，把 GLM 系列模型加入同一模型菜单 |
 | 统一额度面板 | 同页显示两区积分；有 ChatGPT 登录时显示官方额度和重置时间 |
 | 安装与管理工具 | 环境检测、登录提示、后台启动、刷新、更新与配置恢复 |
 
@@ -44,6 +47,7 @@ bash -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.c
 - 要使用官方模型，请在 Codex 中登录自己的 ChatGPT 账号，再重新执行安装流程更新连接模式。
 - WorkBuddy 独占模式不会向 Codex 请求官方登录；启动入口会注入本地凭据并清除官方／中转环境变量。如果界面仍出现登录提示，请从套件启动入口重新打开。
 - 国内条目标注“国内版 WorkBuddy”，国际条目标注“国际版 WorkBuddy”；官方模型显示名保留。
+- 本机安装并登录 ZCode 客户端后，模型菜单会出现 `ZCode · 模型名` 条目；未登录则整条上游不显示。
 - 余额、免费促销、模型列表和收费倍率由 WorkBuddy 决定。本项目不提供账号、积分或永久免费的承诺。
 
 ## 使用与管理
